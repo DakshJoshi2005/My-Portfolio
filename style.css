@@ -1,0 +1,154 @@
+/* General Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #fafafa; color: #333; transition: 0.3s; }
+body.dark-mode { background: #121212; color: #f0f0f0; }
+
+/* Navigation */
+header { text-align: center; padding: 3rem 1rem; }
+header h1 { letter-spacing: 5px; font-weight: 300; margin-bottom: 1rem; }
+nav a { margin: 0 15px; text-decoration: none; color: #888; font-size: 0.9rem; text-transform: uppercase; }
+nav a.active { color: #000; font-weight: bold; border-bottom: 2px solid #000; }
+body.dark-mode nav a.active { color: #fff; border-color: #fff; }
+
+/* Hero Section (Home) */
+.hero { height: 70vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(70%); }
+.hero-text { position: absolute; color: white; text-align: center; }
+.btn { display: inline-block; margin-top: 20px; padding: 12px 30px; border: 1px solid white; color: white; text-decoration: none; transition: 0.3s; }
+.btn:hover { background: white; color: black; }
+
+/* Gallery Grid (Work) */
+.gallery-grid { column-count: 3; column-gap: 20px; padding: 40px; max-width: 1200px; margin: 0 auto; }
+.art-item { break-inside: avoid; margin-bottom: 20px; transition: 0.4s; }
+.art-item img { width: 100%; cursor: pointer; border-radius: 4px; }
+
+/* Contact & About */
+.container { max-width: 800px; margin: 0 auto; padding: 60px 20px; text-align: center; }
+.profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
+form { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+input, textarea { padding: 15px; border: 1px solid #ddd; background: transparent; color: inherit; }
+
+/* Theme Toggle */
+#theme-toggle { position: fixed; bottom: 20px; right: 20px; padding: 10px; cursor: pointer; border-radius: 50%; border: none; background: #333; color: white; }
+
+@media (max-width: 768px) { .gallery-grid { column-count: 1; } }
+
+footer {
+    padding: 50px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+body.dark-mode footer {
+    border-color: #333;
+}
+
+.footer-content p {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.social-links a {
+    color: #333;
+    font-size: 1.5rem;
+    margin: 0 12px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+body.dark-mode .social-links a {
+    color: #f0f0f0;
+}/* Update these sections in your style.css */
+
+.gallery-grid {
+    column-count: 2; /* Fewer columns makes the art feel more significant */
+    background-color: #e8e6e3; /* A warmer, stone-like paper color */
+    padding: 60px;
+}
+
+.art-item {
+    background: #ffffff;
+    padding: 20px; /* Thicker white border like a gallery mat */
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Stronger shadow for depth */
+    border: none;
+}
+
+.art-item img {
+    width: 100%;
+    /* This filter replicates the charcoal grain and contrast */
+    filter: grayscale(100%) contrast(1.3) brightness(0.95);
+    transition: filter 0.6s ease;
+}
+
+.art-item img:hover {
+    filter: grayscale(0%) contrast(1) brightness(1);
+}
+
+/* Dark Mode: Deep Charcoal Theme */
+body.dark-mode {
+    background-color: #0a0a0a;
+}
+body.dark-mode .gallery-grid {
+    background-color: #121212;
+}
+body.dark-mode .art-item {
+    background: #1c1c1c;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.social-links a:hover {
+    color: #888;
+    transform: translateY(-3px);
+    display: inline-block;
+}
+
+.art-item img {
+    cursor: zoom-in;
+}
+
+/* Mobile Navigation Styles */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide links by default on mobile */
+        flex-direction: column;
+        width: 100%;
+        background: #fff;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        padding: 20px 0;
+        border-bottom: 1px solid #ddd;
+        z-index: 1000;
+    }
+
+    body.dark-mode .nav-links { background: #121212; border-color: #333; }
+
+    .nav-links.active { display: flex; }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        margin: 0 auto;
+    }
+
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: #333;
+        transition: 0.3s;
+    }
+    body.dark-mode .bar { background-color: #fff; }
+}
+
+/* Show Desktop Menu */
+@media (min-width: 769px) {
+    .menu-toggle { display: none; }
+    .nav-links { display: flex; justify-content: center; }
+}
