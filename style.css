@@ -1,154 +1,167 @@
-/* General Reset */
+/* ==========================================================================
+   1. GENERAL RESET & BASE STYLES
+   ========================================================================== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #fafafa; color: #333; transition: 0.3s; }
-body.dark-mode { background: #121212; color: #f0f0f0; }
 
-/* Navigation */
-header { text-align: center; padding: 3rem 1rem; }
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: #fafafa; 
+    color: #333; 
+    transition: 0.3s; 
+    /* Charcoal Tip Cursor */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="black" opacity="0.7"/></svg>'), auto;
+}
+
+body.dark-mode { 
+    background: #0a0a0a; 
+    color: #f0f0f0; 
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="white" opacity="0.7"/></svg>'), auto;
+}
+
+a, button, .art-item img { cursor: pointer; }
+
+/* ==========================================================================
+   2. NAVIGATION & HEADER
+   ========================================================================== */
+header { text-align: center; padding: 3rem 1rem; position: relative; }
 header h1 { letter-spacing: 5px; font-weight: 300; margin-bottom: 1rem; }
-nav a { margin: 0 15px; text-decoration: none; color: #888; font-size: 0.9rem; text-transform: uppercase; }
+
+nav a { margin: 0 15px; text-decoration: none; color: #888; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; }
 nav a.active { color: #000; font-weight: bold; border-bottom: 2px solid #000; }
 body.dark-mode nav a.active { color: #fff; border-color: #fff; }
 
-/* Hero Section (Home) */
-.hero { height: 70vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-.hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(70%); }
+.menu-toggle { display: none; } /* Hidden on desktop */
+
+/* ==========================================================================
+   3. HERO SECTION (HOME)
+   ========================================================================== */
+.hero { height: 75vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(60%); }
 .hero-text { position: absolute; color: white; text-align: center; }
-.btn { display: inline-block; margin-top: 20px; padding: 12px 30px; border: 1px solid white; color: white; text-decoration: none; transition: 0.3s; }
+.hero-text h2 { font-size: 3rem; font-family: serif; font-style: italic; letter-spacing: 2px; }
+
+.btn { 
+    display: inline-block; 
+    margin-top: 20px; 
+    padding: 12px 30px; 
+    border: 1px solid white; 
+    color: white; 
+    text-decoration: none; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s; 
+}
 .btn:hover { background: white; color: black; }
 
-/* Gallery Grid (Work) */
-.gallery-grid { column-count: 3; column-gap: 20px; padding: 40px; max-width: 1200px; margin: 0 auto; }
-.art-item { break-inside: avoid; margin-bottom: 20px; transition: 0.4s; }
-.art-item img { width: 100%; cursor: pointer; border-radius: 4px; }
+/* ==========================================================================
+   4. GALLERY GRID (WORK)
+   ========================================================================== */
+.gallery-grid { 
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding: 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+    background-color: #e8e6e3; /* Warm paper tone */
+}
 
-/* Contact & About */
-.container { max-width: 800px; margin: 0 auto; padding: 60px 20px; text-align: center; }
-.profile-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
-form { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
-input, textarea { padding: 15px; border: 1px solid #ddd; background: transparent; color: inherit; }
+body.dark-mode .gallery-grid { background-color: #121212; }
 
-/* Theme Toggle */
-#theme-toggle { position: fixed; bottom: 20px; right: 20px; padding: 10px; cursor: pointer; border-radius: 50%; border: none; background: #333; color: white; }
-
-@media (max-width: 768px) { .gallery-grid { column-count: 1; } }
-
-footer {
-    padding: 50px 20px;
-    margin-top: 50px;
-    border-top: 1px solid #eee;
+.art-item { 
+    background: #fff; 
+    padding: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
     text-align: center;
 }
 
-body.dark-mode footer {
-    border-color: #333;
+body.dark-mode .art-item { background: #1c1c1c; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
+/* Hover Overlay Logic */
+.overlay-container { position: relative; overflow: hidden; width: 100%; }
+.gallery-img { 
+    width: 100%; 
+    display: block; 
+    filter: grayscale(100%) contrast(1.1); 
+    transition: transform 0.6s ease, filter 0.6s ease; 
 }
 
-.footer-content p {
-    font-size: 0.8rem;
-    color: #888;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 15px; opacity: 0; transition: 0.3s ease;
 }
 
-.social-links a {
-    color: #333;
-    font-size: 1.5rem;
-    margin: 0 12px;
-    transition: 0.3s;
-    text-decoration: none;
+.overlay-container:hover .overlay { opacity: 1; }
+.overlay-container:hover .gallery-img { transform: scale(1.05); filter: grayscale(0%); }
+
+.view-btn, .buy-btn {
+    padding: 10px 20px; border: 1px solid white; background: transparent;
+    color: white; text-transform: uppercase; font-size: 0.75rem; width: 140px; transition: 0.3s;
+}
+.view-btn:hover, .buy-btn:hover { background: white; color: black; }
+
+/* ==========================================================================
+   5. FLOATING UI & THEME TOGGLE
+   ========================================================================== */
+.floating-controls { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2000; }
+
+.floating-btn {
+    width: 55px; height: 55px; border-radius: 50%; border: none;
+    background: #000; color: #fff; display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: 0.3s;
+}
+body.dark-mode .floating-btn { background: #fff; color: #000; }
+
+#cart-count {
+    position: absolute; top: -5px; right: -5px;
+    background: #ff4757; color: white; font-size: 0.7rem;
+    padding: 2px 6px; border-radius: 10px;
 }
 
-body.dark-mode .social-links a {
-    color: #f0f0f0;
-}/* Update these sections in your style.css */
+/* ==========================================================================
+   6. LIGHTBOX
+   ========================================================================== */
+.lightbox {
+    display: none; position: fixed; z-index: 3000; top: 0; left: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.95);
+    justify-content: center; align-items: center;
+}
+.lightbox.active { display: flex; }
+.lightbox-content { max-width: 90%; max-height: 80%; border: 5px solid #fff; }
+.close-lightbox { position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; }
 
-.gallery-grid {
-    column-count: 2; /* Fewer columns makes the art feel more significant */
-    background-color: #e8e6e3; /* A warmer, stone-like paper color */
-    padding: 60px;
-}
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+footer { padding: 60px 20px; text-align: center; border-top: 1px solid #eee; margin-top: 50px; }
+body.dark-mode footer { border-color: #333; }
+.footer-content p { font-size: 0.75rem; color: #888; letter-spacing: 2px; text-transform: uppercase; }
+.social-links { margin-top: 20px; }
+.social-links a { color: inherit; font-size: 1.4rem; margin: 0 15px; transition: 0.3s; }
+.social-links a:hover { opacity: 0.6; transform: translateY(-3px); display: inline-block; }
 
-.art-item {
-    background: #ffffff;
-    padding: 20px; /* Thicker white border like a gallery mat */
-    margin-bottom: 40px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Stronger shadow for depth */
-    border: none;
-}
-
-.art-item img {
-    width: 100%;
-    /* This filter replicates the charcoal grain and contrast */
-    filter: grayscale(100%) contrast(1.3) brightness(0.95);
-    transition: filter 0.6s ease;
-}
-
-.art-item img:hover {
-    filter: grayscale(0%) contrast(1) brightness(1);
-}
-
-/* Dark Mode: Deep Charcoal Theme */
-body.dark-mode {
-    background-color: #0a0a0a;
-}
-body.dark-mode .gallery-grid {
-    background-color: #121212;
-}
-body.dark-mode .art-item {
-    background: #1c1c1c;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-}
-
-.social-links a:hover {
-    color: #888;
-    transform: translateY(-3px);
-    display: inline-block;
-}
-
-.art-item img {
-    cursor: zoom-in;
-}
-
-/* Mobile Navigation Styles */
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (MOBILE)
+   ========================================================================== */
 @media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: 1fr; padding: 20px; }
+    
     .nav-links {
-        display: none; /* Hide links by default on mobile */
-        flex-direction: column;
-        width: 100%;
-        background: #fff;
-        position: absolute;
-        top: 100px;
-        left: 0;
-        padding: 20px 0;
-        border-bottom: 1px solid #ddd;
-        z-index: 1000;
+        display: none; flex-direction: column; width: 100%; background: inherit;
+        position: absolute; top: 100%; left: 0; padding: 20px 0; z-index: 1000;
     }
-
-    body.dark-mode .nav-links { background: #121212; border-color: #333; }
-
     .nav-links.active { display: flex; }
-
-    .menu-toggle {
-        display: block;
-        cursor: pointer;
-        margin: 0 auto;
-    }
-
-    .bar {
-        display: block;
-        width: 25px;
-        height: 3px;
-        margin: 5px auto;
-        background-color: #333;
-        transition: 0.3s;
-    }
-    body.dark-mode .bar { background-color: #fff; }
+    .menu-toggle { display: block; font-size: 1.5rem; cursor: pointer; }
+    .bar { display: block; width: 25px; height: 2px; background: currentColor; margin: 5px auto; }
 }
 
-/* Show Desktop Menu */
-@media (min-width: 769px) {
-    .menu-toggle { display: none; }
-    .nav-links { display: flex; justify-content: center; }
+/* Hero Section - Home Page */
+.hero img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    /* Removed the grayscale filter to keep it colorful */
+    filter: brightness(80%) contrast(1.1); 
 }
